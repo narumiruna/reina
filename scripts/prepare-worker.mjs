@@ -16,7 +16,7 @@ import {
 } from "../worker/dependency-limits.mjs"
 
 const baseDigest =
-  "node:26.11.1-bookworm-slim@sha256:86f07bc9c5dce4578cf37e5a418b7bfc7f817cda25cde66e2b66e95ed86c4567"
+  "node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e"
 const baseTag = "reina-worker-base:pi-1.5.0"
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const deadline = Date.now() + 600_000

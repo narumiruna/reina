@@ -48,7 +48,7 @@ services:
     command:
       - |
         set -eu
-        docker pull node:26.11.1-bookworm-slim@sha256:86f07bc9c5dce4578cf37e5a418b7bfc7f817cda25cde66e2b66e95ed86c4567
+        docker pull node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e
         exec node scripts/prepare-worker.mjs /snapshot reina-worker:local
     volumes:
       - type: bind
