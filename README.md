@@ -75,12 +75,6 @@ Run only one instance. Stop with `docker compose down`, which keeps state. Do no
 and follow the [state backup and recovery procedure](docs/architecture.md#operator-actions).
 All live deployment restrictions in that document still apply.
 
-For [CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability),
-rebuild both images. [Prepare a new worker](#prepare-a-target-worker) from the approved target
-commit, then run `docker compose up --build -d`. In **Runtime**, set **Immutable worker image ID**
-to the new ID and select **Save and apply configuration**. The controller rejects older workers
-with `worker_image_not_prepared` and leaves dispatch disabled until you apply the new ID.
-
 ## Development
 
 Use Node.js 26.x (26.15.1 or later), npm, Docker with Linux containers, Docker Compose, Git, and
