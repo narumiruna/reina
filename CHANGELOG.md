@@ -1,5 +1,22 @@
 # reina
 
+## 0.5.0
+
+### Minor Changes
+
+- bef815d: Run initial issue triage at most once and require a fresh permitted human request
+  for later assessments, including after failure or expiry. Add the one-shot
+  `bot:retriage` read-only trigger with durable admission, replay protection, and
+  cleanup intent. Preserve publication repair and separate coding approval. Job
+  state migrates conservatively to schema 7; uncertain legacy issues need an
+  explicit request instead of automatic inference.
+
+### Patch Changes
+
+- 493321f: Upgrade the controller and worker to Node.js 26.15.1 to fix CVE-2026-143945.
+  Rebuild both images and apply the new immutable worker image ID in Runtime.
+  The controller no longer accepts workers prepared with the previous runtime.
+
 ## 0.4.1
 
 ### Patch Changes
