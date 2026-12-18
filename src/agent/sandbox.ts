@@ -254,7 +254,7 @@ export class DockerRuntime implements AgentRuntime {
     if (
       !/^sha256:[a-f0-9]{64}$/.test(image.Id) ||
       labels["io.reina.pi-version"] !== PI_VERSION ||
-      labels["io.reina.runtime"] !== "1" ||
+      labels["io.reina.runtime"] !== "2" ||
       !/^sha256:[a-f0-9]{64}$/.test(labels["io.reina.dependency-lock"] ?? "") ||
       !/^sha256:[a-f0-9]{64}$/.test(labels["io.reina.package-manifest"] ?? "")
     )

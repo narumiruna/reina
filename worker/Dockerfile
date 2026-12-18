@@ -1,4 +1,4 @@
-FROM node:26.11.1-bookworm-slim@sha256:86f07bc9c5dce4578cf37e5a418b7bfc7f817cda25cde66e2b66e95ed86c4567
+FROM node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e
 
 # This stage has no repository input. Only trusted OS tools and the pinned CLI are installed.
 RUN timeout 180 sh -c 'apt-get update && apt-get install -y --no-install-recommends ripgrep fd-find ca-certificates && rm -rf /var/lib/apt/lists/*' \
@@ -8,7 +8,7 @@ RUN timeout 180 sh -c 'apt-get update && apt-get install -y --no-install-recomme
     && mkdir -p /workspace /run /opt/reina /opt/deps \
     && chown 1000:1000 /workspace
 COPY bridge.mjs ready.mjs probe.mjs prepare.mjs import.mjs dependency-limits.mjs /opt/reina/
-LABEL io.reina.runtime="1" io.reina.pi-version="1.5.0"
+LABEL io.reina.runtime="2" io.reina.pi-version="1.5.0"
 ENV HOME=/tmp/home PI_CODING_AGENT_DIR=/tmp/reina-agent PI_OFFLINE=1 PI_TELEMETRY=0
 USER 1000:1000
 WORKDIR /workspace
