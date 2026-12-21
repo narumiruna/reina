@@ -624,8 +624,8 @@ export async function* piChatStream(
           for (const field of ["max_tokens", "max_completion_tokens", "max_output_tokens"]) {
             if (body[field] !== undefined) body[field] = model.maxTokens
           }
-          // Codex has no SDK-supported output-token field. Keep its native payload;
-          // request, time, and response-byte limits still apply.
+          // Keep the Codex request schema stable across SDK versions.
+          if (model.api === "openai-codex-responses") delete body.max_output_tokens
           if (model.api === "openai-codex-responses" && typeof choice === "object")
             body.tool_choice = { type: "function", name: choice.function.name }
           if (Buffer.byteLength(JSON.stringify(body)) > BODY_LIMIT) throw new Error(FAILURE)

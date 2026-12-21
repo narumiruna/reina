@@ -560,6 +560,7 @@ describe("host-only adapter continuation state", () => {
         }),
         {
           type: "function_call",
+          status: "completed",
           id: "fc_1",
           call_id: "call_1",
           name: "read",
