@@ -101,13 +101,7 @@ export interface Approval {
 }
 
 export type JobState =
-  | "approved"
-  | "working"
-  | "validating"
-  | "publishing"
-  | "pr_ready"
-  | "failed"
-  | "cancelled"
+  "approved" | "working" | "validating" | "publishing" | "pr_ready" | "failed" | "cancelled"
 
 export interface ChangedFile {
   path: string
